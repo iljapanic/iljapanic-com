@@ -14,6 +14,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Secrets
+
+Secrets live in 1Password (personal account `panic-savic.1password.com`), vault `iljapanic-com-01-dev` for local development. Nothing secret is committed. Every git-ignored env file has a committed `.template` next to it that holds `op://` references, and one command writes them all:
+
+```bash
+bun run env:pull   # op inject into every env file (one 1Password prompt)
+```
+
+Re-run `env:pull` after a vault change. To add a variable, add a field to the matching item in the vault, then add its `op://iljapanic-com-01-dev/<Item>/<FIELD>` line to the template. Items: `Postgres`, `BetterAuth`, `App`, `Resend`, `Buttondown`, `Readwise`, `R2`. The file written is `.env.local`, which Next.js and Bun load on their own.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

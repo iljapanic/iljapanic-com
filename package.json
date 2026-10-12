@@ -4,6 +4,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
+		"env:pull": "./scripts/env-pull.sh",
 		"dev": "portless",
 		"dev:app": "next dev",
 		"build": "next build",

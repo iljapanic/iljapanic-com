@@ -42,3 +42,4 @@ content/.obsidian
 content/.vault-nickname
 
 .env
+!.env*.template
