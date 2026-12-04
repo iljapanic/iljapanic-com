@@ -56,8 +56,13 @@
 	--text-6xl: var(--fluid-text);
 	--text-6xl--line-height: var(--rhythm);
 
-	/* the monospaced footer row: 14px at 18px */
-	--text-footer: calc(var(--fluid-text) * 7 / 9);
+	/* the monospaced footer row: 11px at a 320px viewport, 14px at 1440px,
+	   and 7/9 of the font size above */
+	--text-footer: clamp(
+		0.6875rem,
+		0.6875rem + (100vw - 20rem) * 3 / 1120,
+		var(--fluid-text) * 7 / 9
+	);
 	--text-footer--line-height: var(--rhythm);
 
 	--font-weight-thin: 400;
