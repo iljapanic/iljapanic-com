@@ -28,6 +28,15 @@
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* hover only for a mouse or a trackpad, because a tap on a touch screen also fires hover */
+@custom-variant hover-fine {
+	@media (hover: hover) and (pointer: fine) {
+		&:hover {
+			@slot;
+		}
+	}
+}
+
 /* paper has no viewport, so print keeps the fixed size of the desktop */
 @media print {
 	:root {

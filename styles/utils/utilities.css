@@ -69,6 +69,35 @@
 	--stagger-index: 8;
 }
 
+/* a dropdown menu grows from its trigger, and shrinks back to it faster */
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+@keyframes menu-out {
+	to {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+@keyframes fade-out {
+	to {
+		opacity: 0;
+	}
+}
+
+.menu-content {
+	transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+.menu-content[data-state='open'] {
+	animation: menu-in 180ms var(--ease-out);
+}
+.menu-content[data-state='closed'] {
+	animation: menu-out 120ms var(--ease-out);
+}
+
 /* soft blink, like the colon of an old digital clock */
 @keyframes blink {
 	0%,
@@ -94,5 +123,11 @@
 	}
 	.blink {
 		animation: none;
+	}
+	.menu-content[data-state='open'] {
+		animation-name: fade-in;
+	}
+	.menu-content[data-state='closed'] {
+		animation-name: fade-out;
 	}
 }
