@@ -25,9 +25,6 @@ export default function Page() {
 		<div className="post-wrapper mx-auto">
 			<div className="stagger [--stagger-start:270ms]">
 				<AboutMdx components={aboutComponents} />
-				<p className="text-muted-foreground">
-					With care and gusto, from Prague.
-				</p>
 			</div>
 
 			{/*<section className="mt-20">

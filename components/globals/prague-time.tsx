@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
+// 24-hour "HH:MM", also used for the dateTime attribute
 const format = new Intl.DateTimeFormat('en-GB', {
 	timeZone: 'Europe/Prague',
 	hour: '2-digit',
@@ -19,16 +20,18 @@ export function PragueTime() {
 		return () => clearInterval(id)
 	}, [])
 
-	const [hours, minutes] = (time ?? '00:00').split(':')
+	const [hours, minutes] = (time ?? '12:00').split(':')
+	const hour = Number(hours)
 
 	return (
 		<time
+			dateTime={time}
 			aria-label="Current time in Prague"
 			className={`font-mono text-[0.875rem] text-muted-foreground ${time ? '' : 'invisible'}`}
 		>
-			{hours}
+			{hour % 12 || 12}
 			<span className="blink">:</span>
-			{minutes}
+			{minutes} {hour < 12 ? 'AM' : 'PM'}
 		</time>
 	)
 }
