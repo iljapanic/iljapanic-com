@@ -1,10 +1,30 @@
+import type { MDXComponents } from 'mdx/types'
+
 import AboutMdx from '@/content/snippets/about.mdx'
+import { EmailMenu } from '@/components/globals/email-menu'
+import { mdxComponents } from '@/components/mdx/mdx-components'
+
+const DefaultLink = mdxComponents.a as React.ComponentType<
+	React.ComponentProps<'a'>
+>
+
+// a mailto: link in the about text opens the email menu
+const aboutComponents: MDXComponents = {
+	a: ({ href, children, ...props }) =>
+		href?.startsWith('mailto:') ? (
+			<EmailMenu email={href.slice('mailto:'.length)}>{children}</EmailMenu>
+		) : (
+			<DefaultLink href={href} {...props}>
+				{children}
+			</DefaultLink>
+		),
+}
 
 export default function Page() {
 	return (
 		<div className="post-wrapper mx-auto">
 			<div className="stagger [--stagger-start:270ms]">
-				<AboutMdx />
+				<AboutMdx components={aboutComponents} />
 			</div>
 
 			{/*<section className="mt-20">
