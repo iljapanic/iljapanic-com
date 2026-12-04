@@ -86,7 +86,7 @@ export default async function Image({
 					>
 						<img
 							src="https://iljapanic.com/images/iljapanic.jpg"
-							alt="Ilja Panic"
+							alt="Ilja Panić"
 							width={72}
 							height={72}
 							style={{
@@ -94,7 +94,7 @@ export default async function Image({
 								marginRight: '24px',
 							}}
 						/>
-						<div style={{ fontSize: 32, color: fgColor3 }}>Ilja Panic</div>
+						<div style={{ fontSize: 32, color: fgColor3 }}>Ilja Panić</div>
 					</div>
 
 					<div

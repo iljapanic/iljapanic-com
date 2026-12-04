@@ -9,7 +9,7 @@ export const contentType = 'image/png'
 
 export default async function Image() {
 	// If no post is found, return a default image
-	const title = 'Ilja Panic'
+	const title = 'Ilja Panić'
 	const subtitle = 'Software designer'
 
 	const fgColor1 = '#191918'
@@ -78,7 +78,7 @@ export default async function Image() {
 					>
 						<img
 							src="https://iljapanic.com/images/iljapanic.jpg"
-							alt="Ilja Panic"
+							alt="Ilja Panić"
 							width={72}
 							height={72}
 							style={{

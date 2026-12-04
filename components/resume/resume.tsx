@@ -21,7 +21,7 @@ export default async function Resume() {
 			<div className="size-40">
 				<Image
 					src={profilePic}
-					alt="Ilja Panic profile picture"
+					alt="Ilja Panić profile picture"
 					width={300}
 					height={300}
 					className="object-fit"

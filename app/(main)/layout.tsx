@@ -5,18 +5,18 @@ import { Header } from '@/components/globals/header'
 export const metadata = {
 	metadataBase: new URL('https://iljapanic.com'),
 	title: {
-		default: 'Ilja Panic',
-		template: '%s · Ilja Panic',
+		default: 'Ilja Panić',
+		template: '%s · Ilja Panić',
 	},
 	description: 'Software designer',
 	keywords:
-		'Ilja Panic, information ecologist, information designer, knowledge management, software designer',
-	author: 'Ilja Panic',
+		'Ilja Panic, Ilja Panić, information ecologist, information designer, knowledge management, software designer',
+	author: 'Ilja Panić',
 	openGraph: {
-		title: 'Ilja Panic',
+		title: 'Ilja Panić',
 		description: 'Software designer',
 		type: 'website',
-		authors: ['Ilja Panic'],
+		authors: ['Ilja Panić'],
 	},
 }
 
