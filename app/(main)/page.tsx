@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 
 import AboutMdx from '@/content/snippets/about.mdx'
+import { CompanyPill, companyLogo } from '@/components/globals/company-pill'
 import { EmailMenu } from '@/components/globals/email-menu'
 import { mdxComponents } from '@/components/mdx/mdx-components'
 
@@ -8,16 +9,29 @@ const DefaultLink = mdxComponents.a as React.ComponentType<
 	React.ComponentProps<'a'>
 >
 
-// a mailto: link in the about text opens the email menu
+// a mailto: link in the about text opens the email menu,
+// and a link to a company website becomes a pill with its logo
 const aboutComponents: MDXComponents = {
-	a: ({ href, children, ...props }) =>
-		href?.startsWith('mailto:') ? (
-			<EmailMenu email={href.slice('mailto:'.length)}>{children}</EmailMenu>
-		) : (
+	a: ({ href, children, ...props }) => {
+		if (href?.startsWith('mailto:')) {
+			return (
+				<EmailMenu email={href.slice('mailto:'.length)}>{children}</EmailMenu>
+			)
+		}
+		const logo = companyLogo(href)
+		if (href && logo) {
+			return (
+				<CompanyPill href={href} logo={logo}>
+					{children}
+				</CompanyPill>
+			)
+		}
+		return (
 			<DefaultLink href={href} {...props}>
 				{children}
 			</DefaultLink>
-		),
+		)
+	},
 }
 
 export default function Page() {
