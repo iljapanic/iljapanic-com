@@ -3,22 +3,9 @@
 import createMDX from '@next/mdx'
 import { withContentCollections } from '@content-collections/next'
 
-const r2PublicUrl = process.env.R2_PUBLIC_URL
-if (!r2PublicUrl) {
-	throw new Error('R2_PUBLIC_URL is not set')
-}
-if (!r2PublicUrl.startsWith('https://')) {
-	throw new Error('R2_PUBLIC_URL must be an absolute https:// URL')
-}
-
 const nextConfig = {
 	images: {
 		remotePatterns: [
-			{
-				protocol: 'https',
-				hostname: 'cdn.simpleicons.org',
-				pathname: '**',
-			},
 			{
 				protocol: 'https',
 				hostname: 'iljapanic-com.s3.eu-central-1.amazonaws.com',
@@ -28,11 +15,6 @@ const nextConfig = {
 				protocol: 'https',
 				hostname: 'www.google.com',
 				pathname: '**',
-			},
-			{
-				protocol: 'https',
-				hostname: new URL(r2PublicUrl).hostname,
-				pathname: '/**',
 			},
 		],
 	},
