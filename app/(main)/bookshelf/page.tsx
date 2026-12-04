@@ -10,10 +10,8 @@ export const metadata = {
 	description: subtitle,
 }
 
-export const dynamic = 'force-dynamic'
-
-export default async function Page() {
-	const sections = await getBookSections()
+export default function Page() {
+	const sections = getBookSections()
 
 	return (
 		<div>

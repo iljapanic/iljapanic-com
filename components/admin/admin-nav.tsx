@@ -21,7 +21,6 @@ export function AdminNav({ email }: { email: string }) {
 					Admin
 				</Link>
 				<Link href="/admin/tools">Tools</Link>
-				<Link href="/admin/books">Books</Link>
 			</div>
 			<div className="flex items-center gap-3">
 				<span className="text-muted-foreground">{email}</span>

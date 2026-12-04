@@ -1,0 +1,462 @@
+[
+	{
+		"id": 3,
+		"title": "Non-fiction",
+		"books": [
+			{
+				"slug": "operating-manual-for-spaceship-earth",
+				"title": "Operating Manual For Spaceship Earth",
+				"author": "Buckminster Fuller",
+				"url": "https://www.goodreads.com/book/show/316362.Operating_Manual_for_Spaceship_Earth",
+				"coverUrl": "/images/books/operating-manual-for-spaceship-earth.jpg"
+			},
+			{
+				"slug": "design-for-the-real-world",
+				"title": "Design for the Real World",
+				"author": "Victor Papanek",
+				"url": "https://www.goodreads.com/book/show/190560.Design_for_the_Real_World",
+				"coverUrl": "/images/books/design-for-the-real-world.jpg"
+			},
+			{
+				"slug": "the-death-and-life-of-great-american-cities",
+				"title": "The Death and Life of Great American Cities",
+				"author": "Jane Jacobs",
+				"url": "https://www.goodreads.com/book/show/30833.The_Death_and_Life_of_Great_American_Cities",
+				"coverUrl": "/images/books/the-death-and-life-of-great-american-cities.jpg"
+			},
+			{
+				"slug": "the-shape-of-design",
+				"title": "The Shape of Design",
+				"author": "Frank Chimero",
+				"url": "https://www.goodreads.com/book/show/13017981-the-shape-of-design",
+				"coverUrl": "/images/books/the-shape-of-design.jpg"
+			},
+			{
+				"slug": "discipline-and-punish",
+				"title": "Discipline and Punish",
+				"author": "Michel Foucault",
+				"url": "https://www.goodreads.com/book/show/80369.Discipline_and_Punish",
+				"coverUrl": "/images/books/discipline-and-punish.jpg"
+			},
+			{
+				"slug": "the-wealth-of-networks",
+				"title": "The Wealth of Networks",
+				"author": "Yochai Benkler",
+				"url": "https://www.goodreads.com/book/show/14721.The_Wealth_of_Networks",
+				"coverUrl": "/images/books/the-wealth-of-networks.jpg"
+			},
+			{
+				"slug": "the-green-imperative",
+				"title": "The Green Imperative",
+				"author": "Victor Papanek",
+				"url": "https://www.goodreads.com/book/show/894758.The_Green_Imperative",
+				"coverUrl": "/images/books/the-green-imperative.jpg"
+			},
+			{
+				"slug": "cities-by-design",
+				"title": "Cities by Design",
+				"author": "Fran Tonkiss",
+				"url": "https://www.goodreads.com/book/show/18314110-cities-by-design",
+				"coverUrl": "/images/books/cities-by-design.jpg"
+			},
+			{
+				"slug": "future-shock",
+				"title": "Future Shock",
+				"author": "Alvin Toffler",
+				"url": "https://www.goodreads.com/book/show/466537.Future_Shock",
+				"coverUrl": "/images/books/future-shock.jpg"
+			},
+			{
+				"slug": "the-tyranny-of-words",
+				"title": "The Tyranny of Words",
+				"author": "Stuart Chase",
+				"url": "https://www.goodreads.com/book/show/2343374.The_Tyranny_of_Words",
+				"coverUrl": "/images/books/the-tyranny-of-words.jpg"
+			},
+			{
+				"slug": "light-at-the-edge-of-the-world",
+				"title": "Light at the Edge of the World",
+				"author": "Wade Davis",
+				"url": "https://www.goodreads.com/book/show/54769.Light_at_the_Edge_of_the_World",
+				"coverUrl": "/images/books/light-at-the-edge-of-the-world.jpg"
+			},
+			{
+				"slug": "psychopolitics",
+				"title": "Psychopolitics",
+				"author": "Byung-Chul Han",
+				"url": "https://www.goodreads.com/book/show/34356485-psychopolitics",
+				"coverUrl": "/images/books/psychopolitics.jpg"
+			},
+			{
+				"slug": "planet-of-slums",
+				"title": "Planet of Slums",
+				"author": "Mike Davis",
+				"url": "https://www.goodreads.com/book/show/7855.Planet_of_Slums",
+				"coverUrl": "/images/books/planet-of-slums.jpg"
+			},
+			{
+				"slug": "the-power-of-habit",
+				"title": "The Power of Habit",
+				"author": "Charles Duhigg",
+				"url": "https://www.goodreads.com/book/show/12609433-the-power-of-habit",
+				"coverUrl": "/images/books/the-power-of-habit.jpg"
+			},
+			{
+				"slug": "man-s-search-for-meaning",
+				"title": "Man's Search for Meaning",
+				"author": "Viktor E. Frankl",
+				"url": "https://www.goodreads.com/book/show/4069.Man_s_Search_for_Meaning",
+				"coverUrl": "/images/books/man-s-search-for-meaning.jpg"
+			},
+			{
+				"slug": "getting-real",
+				"title": "Getting Real",
+				"author": "David H. Hansson, Jason Fried",
+				"url": "https://www.goodreads.com/book/show/447648.Getting_Real",
+				"coverUrl": "/images/books/getting-real.jpg"
+			},
+			{
+				"slug": "flow",
+				"title": "Flow",
+				"author": "Mihaly Csikszentmihalyi",
+				"url": "https://www.goodreads.com/book/show/66354.Flow",
+				"coverUrl": "/images/books/flow.jpg"
+			},
+			{
+				"slug": "rework",
+				"title": "Rework",
+				"author": "Jason Fried, David H. Hansson",
+				"url": "https://www.goodreads.com/book/show/6732019-rework",
+				"coverUrl": "/images/books/rework.jpg"
+			},
+			{
+				"slug": "against-the-smart-city",
+				"title": "Against the Smart City",
+				"author": "Adam Greenfield",
+				"url": "https://www.goodreads.com/book/show/18626431-against-the-smart-city",
+				"coverUrl": "/images/books/against-the-smart-city.jpg"
+			},
+			{
+				"slug": "everyware",
+				"title": "Everyware",
+				"author": "Adam Greenfield",
+				"url": "https://www.goodreads.com/book/show/108957.Everyware",
+				"coverUrl": "/images/books/everyware.jpg"
+			},
+			{
+				"slug": "no-logo",
+				"title": "No Logo",
+				"author": "Naomi Klein",
+				"url": "https://www.goodreads.com/book/show/647.No_Logo",
+				"coverUrl": "/images/books/no-logo.jpg"
+			},
+			{
+				"slug": "information-design",
+				"title": "Information Design",
+				"author": "Robert Jacobson",
+				"url": "https://www.goodreads.com/book/show/336257.Information_Design",
+				"coverUrl": "/images/books/information-design.jpg"
+			},
+			{
+				"slug": "the-breakdown-of-nations",
+				"title": "The Breakdown of Nations",
+				"author": "Leopold Kohr",
+				"url": "https://www.goodreads.com/book/show/1723464.The_Breakdown_of_Nations",
+				"coverUrl": "/images/books/the-breakdown-of-nations.jpg"
+			},
+			{
+				"slug": "the-best-interface-is-no-interface",
+				"title": "The Best Interface Is No Interface",
+				"author": "Golden Krishna",
+				"url": "https://www.goodreads.com/book/show/22758923-the-best-interface-is-no-interface",
+				"coverUrl": "/images/books/the-best-interface-is-no-interface.jpg"
+			},
+			{
+				"slug": "the-image-of-the-city",
+				"title": "The Image of the City",
+				"author": "Kevin Lynch",
+				"url": "http://www.goodreads.com/book/show/647351.The_Image_of_the_City",
+				"coverUrl": "/images/books/the-image-of-the-city.jpg"
+			},
+			{
+				"slug": "liquid-surveillance",
+				"title": "Liquid Surveillance",
+				"author": "Zygmunt Bauman, David Lyon",
+				"url": "https://www.goodreads.com/book/show/15931706-liquid-surveillance",
+				"coverUrl": "/images/books/liquid-surveillance.jpg"
+			},
+			{
+				"slug": "design-is-a-job",
+				"title": "Design Is a Job",
+				"author": "Mike Monteiro",
+				"url": "https://www.goodreads.com/book/show/13574985-design-is-a-job",
+				"coverUrl": "/images/books/design-is-a-job.png"
+			},
+			{
+				"slug": "manwatching",
+				"title": "Manwatching",
+				"author": "Desmond Morris",
+				"url": "https://www.goodreads.com/book/show/124656.Manwatching",
+				"coverUrl": "/images/books/manwatching.jpg"
+			},
+			{
+				"slug": "intertwingled",
+				"title": "Intertwingled",
+				"author": "Peter Morville",
+				"url": "https://www.goodreads.com/book/show/22931460-intertwingled",
+				"coverUrl": "/images/books/intertwingled.jpg"
+			},
+			{
+				"slug": "design-as-art",
+				"title": "Design as Art",
+				"author": "Bruno Munari",
+				"url": "https://www.goodreads.com/book/show/6095883-design-as-art",
+				"coverUrl": "/images/books/design-as-art.jpg"
+			},
+			{
+				"slug": "the-design-of-everyday-things",
+				"title": "The Design Of Everyday Things",
+				"author": "Donald A. Norman",
+				"url": "https://www.goodreads.com/book/show/1055472.The_Design_Of_Everyday_Things",
+				"coverUrl": "/images/books/the-design-of-everyday-things.jpg"
+			},
+			{
+				"slug": "design-for-human-scale",
+				"title": "Design for Human Scale",
+				"author": "Victor Papanek",
+				"url": "https://www.goodreads.com/book/show/2845800-design-for-human-scale",
+				"coverUrl": "/images/books/design-for-human-scale.jpg"
+			},
+			{
+				"slug": "cyberia",
+				"title": "Cyberia",
+				"author": "Douglas Rushkoff",
+				"url": "https://www.goodreads.com/book/show/627994.Cyberia",
+				"coverUrl": "/images/books/cyberia.jpg"
+			},
+			{
+				"slug": "walkable-city",
+				"title": "Walkable City",
+				"author": "Jeff Speck",
+				"url": "https://www.goodreads.com/book/show/13538794-walkable-city",
+				"coverUrl": "/images/books/walkable-city.jpg"
+			},
+			{
+				"slug": "close-to-the-machine",
+				"title": "Close to the Machine",
+				"author": "Ellen Ullman",
+				"url": "https://www.goodreads.com/book/show/486625.Close_to_the_Machine",
+				"coverUrl": "/images/books/close-to-the-machine.jpg"
+			},
+			{
+				"slug": "traffic",
+				"title": "Traffic",
+				"author": "Tom Vanderbilt",
+				"url": "https://www.goodreads.com/book/show/5956203-traffic",
+				"coverUrl": "/images/books/traffic.jpg"
+			},
+			{
+				"slug": "the-administration-of-fear",
+				"title": "The Administration of Fear",
+				"author": "Paul Virilio",
+				"url": "https://www.goodreads.com/book/show/13541492-the-administration-of-fear",
+				"coverUrl": "/images/books/the-administration-of-fear.jpg"
+			},
+			{
+				"slug": "designing-for-emotion",
+				"title": "Designing for Emotion",
+				"author": "Aarron Walter",
+				"url": "https://www.goodreads.com/book/show/12910715-designing-for-emotion",
+				"coverUrl": "/images/books/designing-for-emotion.jpg"
+			},
+			{
+				"slug": "a-short-history-of-progress",
+				"title": "A Short History of Progress",
+				"author": "Ronald Wright",
+				"url": "https://www.goodreads.com/book/show/331227.A_Short_History_of_Progress",
+				"coverUrl": "/images/books/a-short-history-of-progress.jpg"
+			},
+			{
+				"slug": "hell-yeah-or-no",
+				"title": "Hell Yeah or No",
+				"author": "Derek Sivers",
+				"url": "https://www.goodreads.com/book/show/52523856-hell-yeah-or-no",
+				"coverUrl": "/images/books/hell-yeah-or-no.jpg"
+			},
+			{
+				"slug": "underland",
+				"title": "Underland",
+				"author": "Robert Macfarlane",
+				"url": "https://www.goodreads.com/book/show/41817481-underland",
+				"coverUrl": "/images/books/underland.jpg"
+			},
+			{
+				"slug": "how-to-change-your-mind",
+				"title": "How to Change Your Mind",
+				"author": "Michael Pollan",
+				"url": "https://www.goodreads.com/book/show/41728446-how-to-change-your-mind",
+				"coverUrl": "/images/books/how-to-change-your-mind.png"
+			},
+			{
+				"slug": "the-spell-of-the-sensuous",
+				"title": "The Spell of the Sensuous",
+				"author": "David Abram",
+				"url": "https://www.goodreads.com/book/show/48582.The_Spell_of_the_Sensuous",
+				"coverUrl": "/images/books/the-spell-of-the-sensuous.jpg"
+			},
+			{
+				"slug": "what-the-dormouse-said",
+				"title": "What the Dormouse Said",
+				"author": "John Markoff",
+				"url": "https://www.goodreads.com/book/show/725789.What_the_Dormouse_Said",
+				"coverUrl": "/images/books/what-the-dormouse-said.jpg"
+			}
+		]
+	},
+	{
+		"id": 4,
+		"title": "Fiction",
+		"books": [
+			{
+				"slug": "roadside-picnic",
+				"title": "Roadside Picnic",
+				"author": "Boris Strugatsky, Arkady Strugatsky",
+				"url": "https://www.goodreads.com/book/show/331256.Roadside_Picnic",
+				"coverUrl": "/images/books/roadside-picnic.jpg"
+			},
+			{
+				"slug": "brave-new-world",
+				"title": "Brave New World",
+				"author": "Aldous Huxley",
+				"url": "https://www.goodreads.com/book/show/5129.Brave_New_World",
+				"coverUrl": "/images/books/brave-new-world.jpg"
+			},
+			{
+				"slug": "the-three-body-problem",
+				"title": "The Three-Body Problem",
+				"author": "Liu Cixin",
+				"url": "https://www.goodreads.com/book/show/36262331-the-three-body-problem",
+				"coverUrl": "/images/books/the-three-body-problem.jpg"
+			},
+			{
+				"slug": "solaris",
+				"title": "Solaris",
+				"author": "Stanisław Lem",
+				"url": "https://www.goodreads.com/book/show/95558.Solaris",
+				"coverUrl": "/images/books/solaris.jpg"
+			},
+			{
+				"slug": "the-book-of-illusions",
+				"title": "The Book of Illusions",
+				"author": "Paul Auster",
+				"url": "https://www.goodreads.com/book/show/84357.The_Book_of_Illusions",
+				"coverUrl": "/images/books/the-book-of-illusions.jpg"
+			},
+			{
+				"slug": "winter-journal",
+				"title": "Winter Journal",
+				"author": "Paul Auster",
+				"url": "https://www.goodreads.com/book/show/18103523-winter-journal",
+				"coverUrl": "/images/books/winter-journal.jpg"
+			},
+			{
+				"slug": "a-clockwork-orange",
+				"title": "A Clockwork Orange",
+				"author": "Anthony Burgess",
+				"url": "https://www.goodreads.com/book/show/227463.A_Clockwork_Orange",
+				"coverUrl": "/images/books/a-clockwork-orange.jpg"
+			},
+			{
+				"slug": "ready-player-one",
+				"title": "Ready Player One",
+				"author": "Ernest Cline",
+				"url": "https://www.goodreads.com/book/show/9969571-ready-player-one",
+				"coverUrl": "/images/books/ready-player-one.jpg"
+			},
+			{
+				"slug": "the-ocean-at-the-end-of-the-lane",
+				"title": "The Ocean at the End of the Lane",
+				"author": "Neil Gaiman",
+				"url": "https://www.goodreads.com/book/show/15783514-the-ocean-at-the-end-of-the-lane",
+				"coverUrl": "/images/books/the-ocean-at-the-end-of-the-lane.jpg"
+			},
+			{
+				"slug": "the-hitchhiker-s-guide-to-the-galaxy",
+				"title": "The Hitchhiker's Guide to the Galaxy",
+				"author": "Douglas Adams",
+				"url": "https://www.goodreads.com/book/show/386162.The_Hitchhiker_s_Guide_to_the_Galaxy",
+				"coverUrl": "/images/books/the-hitchhiker-s-guide-to-the-galaxy.jpg"
+			},
+			{
+				"slug": "the-trial",
+				"title": "The Trial",
+				"author": "Franz Kafka",
+				"url": "https://www.goodreads.com/book/show/17690.The_Trial",
+				"coverUrl": "/images/books/the-trial.jpg"
+			},
+			{
+				"slug": "doppler",
+				"title": "Doppler",
+				"author": "Erlend Loe",
+				"url": "https://www.goodreads.com/book/show/1156439.Doppler",
+				"coverUrl": "/images/books/doppler.jpg"
+			},
+			{
+				"slug": "into-the-wild",
+				"title": "Into The Wild",
+				"author": "Jon Krakauer",
+				"url": "https://www.goodreads.com/book/show/1845.Into_the_Wild",
+				"coverUrl": "/images/books/into-the-wild.jpg"
+			},
+			{
+				"slug": "klara-and-the-sun",
+				"title": "Klara and the Sun",
+				"author": "Kazuo Ishiguro",
+				"url": "https://www.goodreads.com/book/show/54120408-klara-and-the-sun",
+				"coverUrl": "/images/books/klara-and-the-sun.jpg"
+			},
+			{
+				"slug": "permutation-city",
+				"title": "Permutation City",
+				"author": "Greg Egan",
+				"url": "https://www.goodreads.com/book/show/18883652-permutation-city",
+				"coverUrl": "/images/books/permutation-city.jpg"
+			},
+			{
+				"slug": "the-cement-garden",
+				"title": "The Cement Garden",
+				"author": "Ian McEwan",
+				"url": "https://www.goodreads.com/book/show/9957.The_Cement_Garden",
+				"coverUrl": "/images/books/the-cement-garden.jpg"
+			},
+			{
+				"slug": "the-road",
+				"title": "The Road",
+				"author": "Cormac McCarthy",
+				"url": "https://www.goodreads.com/book/show/6288.The_Road",
+				"coverUrl": "/images/books/the-road.jpg"
+			},
+			{
+				"slug": "nineteen-eighty-four",
+				"title": "Nineteen Eighty-Four",
+				"author": "George Orwell",
+				"url": "https://www.goodreads.com/book/show/5470.1984",
+				"coverUrl": "/images/books/nineteen-eighty-four.jpg"
+			},
+			{
+				"slug": "down-and-out-in-paris-and-london",
+				"title": "Down and Out in Paris and London",
+				"author": "George Orwell",
+				"url": "https://www.goodreads.com/book/show/393199.Down_and_Out_in_Paris_and_London",
+				"coverUrl": "/images/books/down-and-out-in-paris-and-london.jpg"
+			},
+			{
+				"slug": "children-of-time",
+				"title": "Children of Time",
+				"author": "Adrian Tchaikovsky",
+				"url": "https://www.goodreads.com/book/show/25499718-children-of-time",
+				"coverUrl": "/images/books/children-of-time.jpg"
+			}
+		]
+	}
+]
