@@ -17,7 +17,7 @@ export function Header() {
 				</Link>
 				<p className="mt-10 font-medium">Ilja Panic</p>
 				<p className="mt-0 text-muted-foreground">
-					Designer &amp; Technologist
+					Software designer
 				</p>
 			</div>
 		</header>
