@@ -28,7 +28,7 @@ export default function SiteLayout({
 	return (
 		<SharedLayout>
 			{/* top gradient  */}
-			<div className="sticky top-0 z-20 h-16 w-full bg-gradient-to-b from-background from-10% to-transparent"></div>
+			<div className="sticky top-0 z-20 h-(--space-l) w-full bg-gradient-to-b from-background from-10% to-transparent"></div>
 
 			{/* header */}
 			<Header />
@@ -40,7 +40,7 @@ export default function SiteLayout({
 			<Footer />
 
 			{/* bottom gradient  */}
-			<div className="sticky bottom-0 z-20 h-8 w-full bg-gradient-to-t from-background from-10% to-transparent"></div>
+			<div className="sticky bottom-0 z-20 h-(--space-s) w-full bg-gradient-to-t from-background from-10% to-transparent"></div>
 		</SharedLayout>
 	)
 }

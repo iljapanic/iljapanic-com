@@ -27,7 +27,7 @@ export function PragueTime() {
 		<time
 			dateTime={time}
 			aria-label="Current time in Prague"
-			className={`font-mono text-[0.875rem] text-muted-foreground ${time ? '' : 'invisible'}`}
+			className={`font-mono text-footer text-muted-foreground ${time ? '' : 'invisible'}`}
 		>
 			{hour % 12 || 12}
 			<span className="blink">:</span>

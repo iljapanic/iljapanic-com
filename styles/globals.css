@@ -1,28 +1,64 @@
 @import 'tailwindcss';
 @config '../tailwind.config.ts';
 
+/*
+  One fluid font size, one rhythm unit, and spacing made from the rhythm unit.
+  The rhythm unit is the line height of the body text, in px.
+
+  Font size: 16px at a 320px viewport, 18px at 1440px, 20px at 2560px.
+  The middle value has a rem part, so browser zoom and the user's font size
+  setting still change the text.
+
+  Line height: 1.5 at 320px, grows to 1.65 at 1440px, and stays 1.65 above.
+*/
+:root {
+	--fluid-text: clamp(1rem, 1.125rem + (100vw - 90rem) / 560, 1.25rem);
+	--rhythm: calc(
+		var(--fluid-text) * 1.5 +
+			clamp(0rem, (100vw - 20rem) * 27 / 11200, var(--fluid-text) * 0.15)
+	);
+
+	/* vertical spacing, as half and whole multiples of the rhythm unit */
+	--space-xs: calc(var(--rhythm) * 0.5);
+	--space-s: var(--rhythm);
+	--space-m: calc(var(--rhythm) * 1.5);
+	--space-l: calc(var(--rhythm) * 2);
+}
+
+/* paper has no viewport, so print keeps the fixed size of the desktop */
+@media print {
+	:root {
+		--fluid-text: 1.125rem;
+		--rhythm: calc(1.125rem * 1.65);
+	}
+}
+
 /* one font size and two font weights across the whole site */
-@theme {
-	--text-xs: 1.125rem;
-	--text-xs--line-height: 1.65;
-	--text-sm: 1.125rem;
-	--text-sm--line-height: 1.65;
-	--text-base: 1.125rem;
-	--text-base--line-height: 1.65;
-	--text-lg: 1.125rem;
-	--text-lg--line-height: 1.65;
-	--text-xl: 1.125rem;
-	--text-xl--line-height: 1.65;
-	--text-2xl: 1.125rem;
-	--text-2xl--line-height: 1.65;
-	--text-3xl: 1.125rem;
-	--text-3xl--line-height: 1.65;
-	--text-4xl: 1.125rem;
-	--text-4xl--line-height: 1.65;
-	--text-5xl: 1.125rem;
-	--text-5xl--line-height: 1.65;
-	--text-6xl: 1.125rem;
-	--text-6xl--line-height: 1.65;
+@theme inline {
+	--text-xs: var(--fluid-text);
+	--text-xs--line-height: var(--rhythm);
+	--text-sm: var(--fluid-text);
+	--text-sm--line-height: var(--rhythm);
+	--text-base: var(--fluid-text);
+	--text-base--line-height: var(--rhythm);
+	--text-lg: var(--fluid-text);
+	--text-lg--line-height: var(--rhythm);
+	--text-xl: var(--fluid-text);
+	--text-xl--line-height: var(--rhythm);
+	--text-2xl: var(--fluid-text);
+	--text-2xl--line-height: var(--rhythm);
+	--text-3xl: var(--fluid-text);
+	--text-3xl--line-height: var(--rhythm);
+	--text-4xl: var(--fluid-text);
+	--text-4xl--line-height: var(--rhythm);
+	--text-5xl: var(--fluid-text);
+	--text-5xl--line-height: var(--rhythm);
+	--text-6xl: var(--fluid-text);
+	--text-6xl--line-height: var(--rhythm);
+
+	/* the monospaced footer row: 14px at 18px */
+	--text-footer: calc(var(--fluid-text) * 7 / 9);
+	--text-footer--line-height: var(--rhythm);
 
 	--font-weight-thin: 400;
 	--font-weight-extralight: 400;

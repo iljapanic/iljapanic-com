@@ -121,7 +121,8 @@
 
 		--highlight: 48 100% 50%;
 		--radius: 0.35rem;
-		--post-width: 36rem;
+		/* in em, so the line keeps about the same number of characters */
+		--post-width: 32em;
 		--post-wide-width: 44rem;
 	}
 }

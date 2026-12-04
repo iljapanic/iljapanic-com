@@ -24,8 +24,9 @@
 	}
 
 	p {
-		@apply mt-4;
-		line-height: 1.65;
+		margin-top: var(--space-xs);
+		line-height: var(--rhythm);
+		text-wrap: pretty;
 	}
 
 	h2 {
