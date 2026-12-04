@@ -20,8 +20,8 @@ const config = {
 
 		extend: {
 			fontFamily: {
-				sans: ['var(--font-sans)'],
-				serif: ['var(--font-serif)'],
+				sans: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+				serif: ['ui-sans-serif', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				highlight: 'hsl(var(--highlight))',

@@ -1,29 +1,48 @@
+import { notFound } from 'next/navigation'
+
 import NowMdx from '@/content/snippets/now.mdx'
 import AboutMdx from '@/content/snippets/about.mdx'
+import { Tabs } from '@/components/globals/tabs'
 
 export const dynamic = 'force-dynamic'
 
-export default async function Page() {
+const tabs = [
+	{ id: 'about', label: 'About' },
+	{ id: 'commonplace', label: 'Commonplace' },
+]
+
+export default async function Page({
+	searchParams,
+}: {
+	searchParams: Promise<{ tab?: string }>
+}) {
+	const { tab = 'about' } = await searchParams
+	if (!tabs.some((t) => t.id === tab)) notFound()
+
 	return (
 		<div className="post-wrapper mx-auto">
-			<section>
-				<p className="font-serif italic">
-					Crafting intentional software experiences.
-				</p>
-				<p className="mt-1 font-serif italic">
-					Exploring the intersections of technologies and living systems.
-				</p>
-			</section>
+			<Tabs tabs={tabs} active={tab} />
 
-			<section className="mt-20">
-				<h2>Now</h2>
-				<NowMdx />
-			</section>
+			<div key={tab} className="stagger mt-10">
+				{tab === 'about' && (
+					<>
+						<p className="mt-0">Crafting intentional software experiences.</p>
+						<p className="mt-0">
+							Exploring the intersections of technologies and living systems.
+						</p>
 
-			<section className="mt-20">
-				<h2>About</h2>
-				<AboutMdx />
-			</section>
+						<h2 className="mt-12">Now</h2>
+						<NowMdx />
+
+						<h2 className="mt-12">About</h2>
+						<AboutMdx />
+					</>
+				)}
+
+				{tab === 'commonplace' && (
+					<p className="mt-0 text-muted-foreground">Coming soon.</p>
+				)}
+			</div>
 
 			{/*<section className="mt-20">
 				<h2>Academic writing</h2>
