@@ -3,25 +3,25 @@
 
 /* one font size and two font weights across the whole site */
 @theme {
-	--text-xs: 1.0625rem;
+	--text-xs: 1.125rem;
 	--text-xs--line-height: 1.65;
-	--text-sm: 1.0625rem;
+	--text-sm: 1.125rem;
 	--text-sm--line-height: 1.65;
-	--text-base: 1.0625rem;
+	--text-base: 1.125rem;
 	--text-base--line-height: 1.65;
-	--text-lg: 1.0625rem;
+	--text-lg: 1.125rem;
 	--text-lg--line-height: 1.65;
-	--text-xl: 1.0625rem;
+	--text-xl: 1.125rem;
 	--text-xl--line-height: 1.65;
-	--text-2xl: 1.0625rem;
+	--text-2xl: 1.125rem;
 	--text-2xl--line-height: 1.65;
-	--text-3xl: 1.0625rem;
+	--text-3xl: 1.125rem;
 	--text-3xl--line-height: 1.65;
-	--text-4xl: 1.0625rem;
+	--text-4xl: 1.125rem;
 	--text-4xl--line-height: 1.65;
-	--text-5xl: 1.0625rem;
+	--text-5xl: 1.125rem;
 	--text-5xl--line-height: 1.65;
-	--text-6xl: 1.0625rem;
+	--text-6xl: 1.125rem;
 	--text-6xl--line-height: 1.65;
 
 	--font-weight-thin: 400;
