@@ -12,7 +12,7 @@ export function Header() {
 						src={profilePic}
 						alt="Ilja Panic"
 						priority
-						className="h-8 w-8 rounded-full"
+						className="h-9 w-9 rounded-full"
 					/>
 				</Link>
 				<p className="mt-10 font-medium">Ilja Panic</p>
