@@ -3,7 +3,7 @@ import AboutMdx from '@/content/snippets/about.mdx'
 export default function Page() {
 	return (
 		<div className="post-wrapper mx-auto">
-			<div className="stagger">
+			<div className="stagger [--stagger-start:270ms]">
 				<AboutMdx />
 			</div>
 

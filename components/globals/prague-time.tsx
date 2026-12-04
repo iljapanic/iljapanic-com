@@ -19,12 +19,16 @@ export function PragueTime() {
 		return () => clearInterval(id)
 	}, [])
 
+	const [hours, minutes] = (time ?? '00:00').split(':')
+
 	return (
 		<time
 			aria-label="Current time in Prague"
-			className={`font-mono text-sm text-muted-foreground ${time ? '' : 'invisible'}`}
+			className={`font-mono text-[0.75rem] text-muted-foreground ${time ? '' : 'invisible'}`}
 		>
-			{time ?? '00:00'}
+			{hours}
+			<span className="blink">:</span>
+			{minutes}
 		</time>
 	)
 }

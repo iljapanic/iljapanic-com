@@ -6,7 +6,7 @@ import profilePic from '@/public/images/iljapanic.jpg'
 export function Header() {
 	return (
 		<header className="container">
-			<div className="post-wrapper mx-auto pt-16 pb-12">
+			<div className="stagger post-wrapper mx-auto pt-16 pb-12">
 				<Link href="/" aria-label="Go to the homepage" className="inline-block">
 					<Image
 						src={profilePic}
