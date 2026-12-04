@@ -17,41 +17,56 @@
 	from {
 		opacity: 0;
 		filter: blur(4px);
-		transform: translateY(6px);
+		transform: translateY(calc(var(--rhythm) / 4));
 	}
 }
 
-/* --stagger-start offsets a block, so that several blocks form one sequence */
+/* the reduced motion version: a fade, no movement */
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/*
+  Each child starts one step after the one before it.
+  --stagger-offset is a number of steps, so that several blocks form one
+  sequence: the header has 3 children, so the next block starts at 3.
+  "backwards" holds the start state during the delay and drops the
+  animation when it ends.
+*/
 .stagger > * {
-	animation: stagger-in 0.8s cubic-bezier(0.2, 0, 0, 1) both;
-	animation-delay: calc(var(--stagger-start, 0ms) + 810ms);
+	animation: stagger-in 800ms var(--ease-out) backwards;
+	animation-delay: calc(
+		(var(--stagger-offset, 0) + var(--stagger-index, 9)) * 70ms
+	);
 }
 .stagger > :nth-child(1) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 0ms);
+	--stagger-index: 0;
 }
 .stagger > :nth-child(2) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 90ms);
+	--stagger-index: 1;
 }
 .stagger > :nth-child(3) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 180ms);
+	--stagger-index: 2;
 }
 .stagger > :nth-child(4) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 270ms);
+	--stagger-index: 3;
 }
 .stagger > :nth-child(5) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 360ms);
+	--stagger-index: 4;
 }
 .stagger > :nth-child(6) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 450ms);
+	--stagger-index: 5;
 }
 .stagger > :nth-child(7) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 540ms);
+	--stagger-index: 6;
 }
 .stagger > :nth-child(8) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 630ms);
+	--stagger-index: 7;
 }
 .stagger > :nth-child(9) {
-	animation-delay: calc(var(--stagger-start, 0ms) + 720ms);
+	--stagger-index: 8;
 }
 
 /* soft blink, like the colon of an old digital clock */
@@ -74,7 +89,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.stagger > *,
+	.stagger > * {
+		animation-name: fade-in;
+	}
 	.blink {
 		animation: none;
 	}

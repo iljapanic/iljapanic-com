@@ -23,6 +23,9 @@
 	--space-s: var(--rhythm);
 	--space-m: calc(var(--rhythm) * 1.5);
 	--space-l: calc(var(--rhythm) * 2);
+
+	/* strong ease-out for elements that enter or leave */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* paper has no viewport, so print keeps the fixed size of the desktop */
