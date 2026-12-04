@@ -27,20 +27,23 @@ export default function SiteLayout({
 }) {
 	return (
 		<SharedLayout>
-			{/* top gradient  */}
-			<div className="sticky top-0 z-20 h-(--space-l) w-full bg-gradient-to-b from-background from-10% to-transparent"></div>
+			{/* at least as tall as the screen, so the footer sits at the bottom of a short page */}
+			<div className="flex min-h-svh flex-col">
+				{/* top gradient  */}
+				<div className="sticky top-0 z-20 h-(--space-l) w-full bg-gradient-to-b from-background from-10% to-transparent"></div>
 
-			{/* header */}
-			<Header />
+				{/* header */}
+				<Header />
 
-			{/* main content */}
-			<main className="container">{children}</main>
+				{/* main content */}
+				<main className="container flex-1">{children}</main>
 
-			{/* footer */}
-			<Footer />
+				{/* footer */}
+				<Footer />
 
-			{/* bottom gradient  */}
-			<div className="sticky bottom-0 z-20 h-(--space-s) w-full bg-gradient-to-t from-background from-10% to-transparent"></div>
+				{/* bottom gradient  */}
+				<div className="sticky bottom-0 z-20 h-(--space-s) w-full bg-gradient-to-t from-background from-10% to-transparent"></div>
+			</div>
 		</SharedLayout>
 	)
 }
