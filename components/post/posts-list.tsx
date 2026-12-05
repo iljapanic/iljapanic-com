@@ -21,7 +21,7 @@ export function PostsList({
 				<Link
 					key={post.slug}
 					href={`/${post.slug}`}
-					className="-mx-3 block cursor-pointer rounded-md p-3 text-inherit no-underline hover:bg-muted"
+					className="-mx-3 block cursor-pointer rounded-md p-3 text-inherit no-underline hover-fine:bg-muted"
 				>
 					<div className="space-y-1">
 						<header className="flex items-center justify-between">

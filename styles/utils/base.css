@@ -44,7 +44,7 @@
 	/* basic post elements */
 
 	a {
-		@apply underline decoration-muted-foreground underline-offset-2 transition-colors duration-200 hover:decoration-foreground;
+		@apply underline decoration-muted-foreground underline-offset-2 transition-colors duration-200 hover-fine:decoration-foreground;
 	}
 
 	strong {
