@@ -32,7 +32,7 @@ export const mdxComponents: MDXComponents = {
 						{children}
 					</a>
 
-					<ArrowTopRightIcon className="ml-0.5 inline-block text-muted-foreground transition-transform duration-200 group-hover:translate-x-[1px] group-hover:translate-y-[-1px] group-hover:text-foreground" />
+					<ArrowTopRightIcon className="ml-0.5 inline-block text-muted-foreground transition-[translate,color] duration-200 group-hover-fine:text-foreground motion-safe:group-hover-fine:translate-x-[1px] motion-safe:group-hover-fine:translate-y-[-1px]" />
 				</span>
 			)
 		} else {
