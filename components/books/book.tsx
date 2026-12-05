@@ -25,7 +25,7 @@ export function Book({ book, className }: BookProps) {
 							width={100}
 							height={100}
 							alt={book.title}
-							className="w-full opacity-80 saturate-[0.75] transition-all duration-300 group-hover:opacity-100 group-hover:saturate-100 dark:saturate-[0.6]"
+							className="w-full opacity-80 saturate-[0.75] transition-[opacity,filter] duration-150 ease-(--ease-out) group-hover-fine:opacity-100 group-hover-fine:saturate-100 dark:saturate-[0.6]"
 						/>
 					</div>
 				)}
