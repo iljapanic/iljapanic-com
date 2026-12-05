@@ -26,6 +26,9 @@
 
 	/* strong ease-out for elements that enter or leave */
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+	/* softer ease-out for the appear animation: a longer onset, the same soft end */
+	--ease-reveal: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* hover only for a mouse or a trackpad, because a tap on a touch screen also fires hover */

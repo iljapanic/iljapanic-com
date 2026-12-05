@@ -36,7 +36,7 @@
   animation when it ends.
 */
 .stagger > * {
-	animation: stagger-in 800ms var(--ease-out) backwards;
+	animation: stagger-in 900ms var(--ease-reveal) backwards;
 	animation-delay: calc(
 		(var(--stagger-offset, 0) + var(--stagger-index, 9)) * 70ms
 	);
