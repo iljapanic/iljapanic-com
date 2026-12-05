@@ -20,7 +20,7 @@ export const mdxComponents: MDXComponents = {
 
 		if (isExternal) {
 			return (
-				<span className="group">
+				<span>
 					{/* <Image
 						src={getFaviconUrl(href as string, 128)}
 						alt={getDomain(href as string)}
@@ -28,11 +28,11 @@ export const mdxComponents: MDXComponents = {
 						height={12}
 						className="mr-1.5 inline-block"
 					/> */}
-					<a href={href} target="_blank" rel="noopener noreferrer">
+					<a href={href} target="_blank" rel="noopener noreferrer" className="peer">
 						{children}
 					</a>
 
-					<ArrowTopRightIcon className="ml-0.5 inline-block text-muted-foreground transition-[translate,color] duration-200 group-hover-fine:text-foreground motion-safe:group-hover-fine:translate-x-[1px] motion-safe:group-hover-fine:translate-y-[-1px]" />
+					<ArrowTopRightIcon className="ml-0.5 inline-block text-muted-foreground transition-[translate,color] duration-200 peer-hover-fine:text-foreground motion-safe:peer-hover-fine:translate-x-[1px] motion-safe:peer-hover-fine:translate-y-[-1px]" />
 				</span>
 			)
 		} else {
