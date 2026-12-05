@@ -60,8 +60,9 @@ export function EmailMenu({
 					</span>
 					{copied ? 'Copied' : 'Copy address'}
 				</DropdownMenuItem>
+				{/* duration-0: the base link rule fades colours, but this row must react at once, like the row above */}
 				<DropdownMenuItem asChild>
-					<a href={`mailto:${email}`} className="no-underline">
+					<a href={`mailto:${email}`} className="no-underline duration-0">
 						<Mail className={iconClass} aria-hidden="true" />
 						Open mail app
 					</a>
