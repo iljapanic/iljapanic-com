@@ -45,7 +45,7 @@ export function EmailMenu({
 
 	return (
 		<DropdownMenu modal={false} open={open} onOpenChange={onOpenChange}>
-			<DropdownMenuTrigger className="cursor-pointer rounded-[2px] underline decoration-muted-foreground underline-offset-2 outline-offset-2 transition-[text-decoration-color,scale] duration-150 ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-foreground/50 active:scale-[0.97] data-[state=open]:decoration-foreground hover-fine:decoration-foreground">
+			<DropdownMenuTrigger className="cursor-pointer rounded-[2px] underline decoration-muted-foreground underline-offset-2 outline-offset-2 transition-[text-decoration-color,scale] duration-150 ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-foreground/50 motion-safe:active:scale-[0.97] data-[state=open]:decoration-foreground hover-fine:decoration-foreground">
 				{children}
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" collisionPadding={16}>
