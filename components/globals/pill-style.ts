@@ -8,10 +8,31 @@ const restColour = 'text-muted-foreground'
 export const pillTriggerClass =
 	'group cursor-pointer whitespace-nowrap outline-none'
 
-// the pill: an inline span, so that its background and outline wrap the text like before
+// the pill: an inline span, so that its background and outline wrap the text like before.
+// The bottom padding is larger, so that the row of dots under the name stays in the background.
+// The vertical padding of an inline box does not change the line height.
 export const pillClass =
-	'-mx-[0.3em] rounded-full px-[0.3em] py-[0.1em] outline-offset-0 transition-[background-color] duration-150 ease-(--ease-out) group-focus-visible:bg-foreground/6 group-focus-visible:outline-2 group-focus-visible:outline-foreground/50 group-data-[state=open]:bg-foreground/6 group-active:bg-foreground/10 group-hover-fine:bg-foreground/6 group-hover-fine:group-active:bg-foreground/10'
+	'-mx-[0.3em] rounded-full px-[0.3em] pt-[0.1em] pb-[0.2em] outline-offset-0 transition-[background-color] duration-150 ease-(--ease-out) group-focus-visible:bg-foreground/6 group-focus-visible:outline-2 group-focus-visible:outline-foreground/50 group-data-[state=open]:bg-foreground/6 group-active:bg-foreground/10 group-hover-fine:bg-foreground/6 group-hover-fine:group-active:bg-foreground/10'
 
-// the name: a dashed underline and muted at rest, in the text colour on hover, on focus and while open.
-// While open the underline fades out, also under the pointer: the colour goes transparent, so the layout stays.
-export const pillNameClass = `${restColour} underline decoration-muted-foreground decoration-dashed underline-offset-2 transition-[color,text-decoration-color] duration-150 ease-(--ease-out) group-focus-visible:text-foreground group-focus-visible:decoration-foreground group-data-[state=open]:text-foreground group-data-[state=open]:decoration-transparent! group-hover-fine:text-foreground group-hover-fine:decoration-foreground`
+// the name: muted at rest, in the text colour on hover, on focus and while open
+const nameClass = `relative ${restColour} transition-[color] duration-150 ease-(--ease-out) group-focus-visible:text-foreground group-data-[state=open]:text-foreground group-hover-fine:text-foreground`
+
+/*
+  The underline of the name: a row of round dots, drawn by the site and not by
+  the browser, so that it is the same in Safari and in Chrome.
+  - A strip of colour under the name, with a mask of one round dot per tile.
+  - The dot is 0.09em wide, a tile is 0.18em wide, so the gap is one dot.
+  - "space" repeats only full tiles, from edge to edge, with equal gaps.
+    The strip is wider than the name by half a gap on each side, so the first
+    and the last dot are flush with the edges of the name.
+  - The strip starts 0.05em under the bottom of the name box, which is under
+    the descenders of p, y and j, so no dot touches a letter.
+  - The dots are muted at rest and take the text colour on hover and on focus.
+    While open they fade out, also under the pointer.
+  - With forced colours (the colour of the strip becomes the page colour) and in
+    print (no backgrounds), the name has a normal underline.
+*/
+const dotsClass =
+	'after:pointer-events-none after:absolute after:-inset-x-[0.045em] after:top-[calc(100%+0.05em)] after:h-[0.09em] after:bg-muted-foreground after:mask-[radial-gradient(circle_closest-side,#000_80%,transparent)] after:mask-size-[0.18em_100%] after:mask-repeat-space after:transition-[background-color] after:duration-150 after:ease-(--ease-out) group-focus-visible:after:bg-foreground group-data-[state=open]:after:bg-transparent! group-hover-fine:after:bg-foreground forced-colors:underline forced-colors:after:hidden print:underline print:after:hidden'
+
+export const pillNameClass = `${nameClass} ${dotsClass}`
