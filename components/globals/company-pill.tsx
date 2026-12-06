@@ -12,6 +12,7 @@ const logos: Record<string, Logo> = {
 	'www.avast.com': { file: 'avast.svg' },
 	'www.gooddata.ai': { file: 'gooddata.svg' },
 	'phrase.com': { file: 'phrase.svg' },
+	'www.understandhq.com': { file: 'understand.svg' },
 	'www.explorers.org': { file: 'explorers.svg' },
 	// the TAH blue is too dark on the dark background, so there it takes the text colour
 	'tah-centre.org': {
