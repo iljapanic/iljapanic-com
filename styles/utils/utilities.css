@@ -101,6 +101,31 @@
 	animation: menu-out 120ms var(--ease-out);
 }
 
+/*
+  A soft dim and blur of the page behind a company popover.
+  The dim is the page colour, so the text fades back in both themes.
+  It only fades, also with reduced motion, and takes no pointer events.
+*/
+.popover-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 40;
+	pointer-events: none;
+	background-color: hsl(var(--background) / 0.2);
+	-webkit-backdrop-filter: blur(1px);
+	backdrop-filter: blur(1px);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 120ms var(--ease-out),
+		visibility 120ms;
+}
+.popover-overlay[data-state='open'] {
+	opacity: 1;
+	visibility: visible;
+	transition-duration: 180ms;
+}
+
 /* soft blink, like the colon of an old digital clock */
 @keyframes blink {
 	0%,

@@ -1,5 +1,8 @@
 'use client'
 
+import { useState } from 'react'
+import * as PopoverPrimitive from '@radix-ui/react-popover'
+
 import {
 	Popover,
 	PopoverContent,
@@ -30,14 +33,27 @@ export function CompanyPopover({
 		.replace(/^www\./, '')
 		.replace(/\/$/, '')
 
+	const [open, setOpen] = useState(false)
+
 	return (
-		<Popover>
-			<PopoverTrigger className={pillTriggerClass}>
+		<Popover open={open} onOpenChange={setOpen}>
+			{/* while open, the pill sits above the overlay */}
+			<PopoverTrigger
+				className={`${pillTriggerClass} data-[state=open]:relative data-[state=open]:z-45`}
+			>
 				<span className={pillClass}>
 					{logo}
 					<span className={pillNameClass}>{children}</span>
 				</span>
 			</PopoverTrigger>
+			{/* a soft dim and blur of the page behind the popover */}
+			<PopoverPrimitive.Portal forceMount>
+				<div
+					aria-hidden="true"
+					data-state={open ? 'open' : 'closed'}
+					className="popover-overlay"
+				/>
+			</PopoverPrimitive.Portal>
 			{/* the surface and the motion of the email menu */}
 			<PopoverContent
 				align="start"
