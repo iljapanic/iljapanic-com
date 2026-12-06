@@ -69,7 +69,7 @@
 	--stagger-index: 8;
 }
 
-/* a dropdown menu grows from its trigger, and shrinks back to it faster */
+/* a dropdown menu or a popover grows from its trigger, and shrinks back to it faster */
 @keyframes menu-in {
 	from {
 		opacity: 0;
@@ -89,7 +89,10 @@
 }
 
 .menu-content {
-	transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+	transform-origin: var(
+		--radix-dropdown-menu-content-transform-origin,
+		var(--radix-popover-content-transform-origin)
+	);
 }
 .menu-content[data-state='open'] {
 	animation: menu-in 180ms var(--ease-out);

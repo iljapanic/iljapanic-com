@@ -9,6 +9,11 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import {
+	pillClass,
+	pillNameClass,
+	pillTriggerClass,
+} from '@/components/globals/pill-style'
 
 // the icon is decorative: the label stays the accessible name
 const iconClass = 'size-[1em] shrink-0 text-muted-foreground'
@@ -45,8 +50,11 @@ export function EmailMenu({
 
 	return (
 		<DropdownMenu modal={false} open={open} onOpenChange={onOpenChange}>
-			<DropdownMenuTrigger className="cursor-pointer rounded-[2px] underline decoration-muted-foreground underline-offset-2 outline-offset-2 transition-[text-decoration-color,scale] duration-150 ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-foreground/50 motion-safe:active:scale-[0.97] data-[state=open]:decoration-foreground hover-fine:decoration-foreground">
-				{children}
+			{/* the look of a company pill, with no logo */}
+			<DropdownMenuTrigger className={pillTriggerClass}>
+				<span className={pillClass}>
+					<span className={pillNameClass}>{children}</span>
+				</span>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="start" collisionPadding={16}>
 				<DropdownMenuItem onSelect={copy}>

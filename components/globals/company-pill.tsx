@@ -1,6 +1,9 @@
 import fs from 'fs'
 import path from 'path'
 
+import notes from '@/data/company-notes.json'
+import { CompanyPopover } from '@/components/globals/company-popover'
+
 type Logo = {
 	file: string
 	// the colour of a mark that uses currentColor
@@ -33,7 +36,10 @@ function readLogo(file: string) {
 		.trim()
 }
 
-// a link that reads like the text around it, and shows a pill on hover
+// the descriptions of the popovers, by the host of each website
+const descriptions: Record<string, string> = notes
+
+// a pill that reads like the text around it, and opens a popover about the work
 export function CompanyPill({
 	href,
 	logo,
@@ -43,19 +49,25 @@ export function CompanyPill({
 	logo: Logo
 	children: React.ReactNode
 }) {
+	const host = new URL(href).hostname
+	const description = descriptions[host]
+	if (!description) {
+		throw new Error(`No description for ${host} in data/company-notes.json`)
+	}
+
 	return (
-		<a
+		<CompanyPopover
 			href={href}
-			target="_blank"
-			rel="noopener noreferrer"
-			className="group -mx-[0.3em] rounded-full px-[0.3em] py-[0.1em] whitespace-nowrap no-underline outline-offset-0 transition-[background-color] duration-150 ease-(--ease-out) focus-visible:bg-foreground/6 focus-visible:outline-2 focus-visible:outline-foreground/50 active:bg-foreground/10 hover-fine:bg-foreground/6 hover-fine:active:bg-foreground/10"
+			description={description}
+			logo={
+				<span
+					aria-hidden="true"
+					className={`mr-[0.25em] inline-block size-[0.875em] align-[-0.1em] opacity-75 grayscale-35 transition-[opacity,filter] duration-150 ease-(--ease-out) *:block *:size-full group-focus-visible:opacity-100 group-focus-visible:filter-none group-data-[state=open]:opacity-100 group-data-[state=open]:filter-none group-hover-fine:opacity-100 group-hover-fine:filter-none ${logo.className ?? ''}`}
+					dangerouslySetInnerHTML={{ __html: readLogo(logo.file) }}
+				/>
+			}
 		>
-			<span
-				aria-hidden="true"
-				className={`mr-[0.25em] inline-block size-[0.875em] align-[-0.1em] opacity-75 grayscale-35 transition-[opacity,filter] duration-150 ease-(--ease-out) *:block *:size-full group-focus-visible:opacity-100 group-focus-visible:filter-none group-hover-fine:opacity-100 group-hover-fine:filter-none ${logo.className ?? ''}`}
-				dangerouslySetInnerHTML={{ __html: readLogo(logo.file) }}
-			/>
 			{children}
-		</a>
+		</CompanyPopover>
 	)
 }
