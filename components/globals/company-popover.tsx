@@ -120,6 +120,9 @@ export function CompanyPopover({
 			{/*
 				The surface of the email menu. The motion of the email menu, with a soft
 				focus added, and no motion on a switch.
+				The padding is optical: the first line has no top margin, so that the
+				space to the capital letters at the top, to the text at the left and to
+				the baseline at the bottom is the same.
 			*/}
 			<PopoverContent
 				align="start"
@@ -134,8 +137,9 @@ export function CompanyPopover({
 				}}
 				className="menu-content popover-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
 			>
-				<p>{description}</p>
-				<p className="mt-(--space-xs)">
+				<p className="mt-0">{description}</p>
+				{/* the space from the text to the link is the same as the padding */}
+				<p className="mt-[calc(var(--rhythm)/8)]">
 					<a href={href} target="_blank" rel="noopener noreferrer">
 						{site}
 					</a>
