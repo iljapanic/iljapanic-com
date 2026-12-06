@@ -62,7 +62,7 @@ export function CompanyPill({
 			logo={
 				<span
 					aria-hidden="true"
-					className={`mr-[0.25em] inline-block size-[0.875em] align-[-0.1em] opacity-75 grayscale-35 transition-[opacity,filter] duration-150 ease-(--ease-out) *:block *:size-full group-focus-visible:opacity-100 group-focus-visible:filter-none group-data-[state=open]:opacity-100 group-data-[state=open]:filter-none group-hover-fine:opacity-100 group-hover-fine:filter-none ${logo.className ?? ''}`}
+					className={`mr-[0.25em] inline-block size-[0.875em] align-[-0.1em] opacity-75 grayscale-35 transition-[opacity,filter] duration-150 ease-(--ease-out) *:block *:size-full group-focus-visible:opacity-100 group-focus-visible:filter-none group-data-[state=open]:opacity-100 group-data-[state=open]:filter-none group-data-[state=open]:duration-180 group-hover-fine:opacity-100 group-hover-fine:filter-none ${logo.className ?? ''}`}
 					dangerouslySetInnerHTML={{ __html: readLogo(logo.file) }}
 				/>
 			}

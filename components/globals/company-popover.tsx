@@ -97,17 +97,30 @@ export function CompanyPopover({
 
 	return (
 		<Popover open={open} onOpenChange={onOpenChange}>
-			{/* while open, the pill sits above the overlay */}
+			{/*
+				While open, the pill sits above the overlay. After a close it stays
+				there until the overlay has faded out (120 ms), so that it does not
+				go soft under the fading overlay. A switch drops it at once.
+			*/}
 			<PopoverTrigger
 				onPointerDownCapture={pressPill}
-				className={`${pillTriggerClass} data-[state=open]:relative data-[state=open]:z-45`}
+				data-switch={switching ? '' : undefined}
+				className={`${pillTriggerClass} relative z-0 transition-[z-index] delay-120 duration-0 data-switch:delay-0 data-[state=open]:z-45 data-[state=open]:delay-0`}
 			>
-				<span className={pillClass}>
+				{/* the pill changes to its open state with the popover and the overlay, in 180 ms */}
+				<span className={`${pillClass} group-data-[state=open]:duration-180`}>
 					{logo}
-					<span className={pillNameClass}>{children}</span>
+					<span
+						className={`${pillNameClass} group-data-[state=open]:duration-180`}
+					>
+						{children}
+					</span>
 				</span>
 			</PopoverTrigger>
-			{/* the surface and the motion of the email menu, with no motion on a switch */}
+			{/*
+				The surface of the email menu. The motion of the email menu, with a soft
+				focus added, and no motion on a switch.
+			*/}
 			<PopoverContent
 				align="start"
 				collisionPadding={16}
@@ -119,7 +132,7 @@ export function CompanyPopover({
 					// on a switch, the focus goes to the new popover, not back to this pill
 					if (switching) event.preventDefault()
 				}}
-				className="menu-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
+				className="menu-content popover-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
 			>
 				<p>{description}</p>
 				<p className="mt-(--space-xs)">
