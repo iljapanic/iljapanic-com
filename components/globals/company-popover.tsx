@@ -114,7 +114,7 @@ export function CompanyPopover({
 				<span className={`${pillClass} group-data-[state=open]:duration-180`}>
 					{logo}
 					<span
-						className={`${pillNameClass} group-data-[state=open]:duration-180 group-data-[state=open]:after:duration-180`}
+						className={`${pillNameClass} group-data-[state=open]:after:duration-180`}
 					>
 						{children}
 					</span>

@@ -1,9 +1,5 @@
 // the shared look of the triggers in the about text: the company pills and the email address
 
-// the reading of "muted" at rest. Now the name has the muted colour.
-// For the other reading (the name in the text colour, only the underline muted), make this ''.
-const restColour = 'text-muted-foreground'
-
 // a button lays out as an inline-block, so it stays plain and keeps the line height of the text
 export const pillTriggerClass =
 	'group cursor-pointer whitespace-nowrap outline-none'
@@ -14,8 +10,9 @@ export const pillTriggerClass =
 export const pillClass =
 	'-mx-[0.3em] rounded-full px-[0.3em] pt-[0.1em] pb-[0.2em] outline-offset-0 transition-[background-color] duration-150 ease-(--ease-out) group-focus-visible:bg-foreground/6 group-focus-visible:outline-2 group-focus-visible:outline-foreground/50 group-data-[state=open]:bg-foreground/6 group-active:bg-foreground/10 group-hover-fine:bg-foreground/6 group-hover-fine:group-active:bg-foreground/10'
 
-// the name: muted at rest, in the text colour on hover, on focus and while open
-const nameClass = `relative ${restColour} transition-[color] duration-150 ease-(--ease-out) group-focus-visible:text-foreground group-data-[state=open]:text-foreground group-hover-fine:text-foreground`
+// the name: in the text colour in all states. Only the dots under it are muted at rest.
+// On hover, on focus and while open, the pill background and the dots change.
+const nameClass = 'relative text-foreground'
 
 /*
   The underline of the name: a row of round dots, drawn by the site and not by
