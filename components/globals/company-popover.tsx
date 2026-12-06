@@ -68,11 +68,14 @@ export function CompanyPopoverOverlay() {
 export function CompanyPopover({
 	href,
 	description,
+	years,
 	logo,
 	children,
 }: {
 	href: string
 	description: string
+	// "2021", "2019–2022" or "2025–now"
+	years: string
 	// the logo mark, rendered on the server
 	logo: React.ReactNode
 	children: React.ReactNode
@@ -138,11 +141,24 @@ export function CompanyPopover({
 				className="menu-content popover-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
 			>
 				<p className="mt-0">{description}</p>
-				{/* the space from the text to the link is the same as the padding */}
-				<p className="mt-[calc(var(--rhythm)/8)]">
-					<a href={href} target="_blank" rel="noopener noreferrer">
+				{/*
+					The last row, in the type of the footer: the website at the left and
+					the years at the right. The link keeps the solid underline of a link
+					to another page. The dashed line is for the pills, which open on this page.
+					The smaller type sits higher in a full line, so the row has 7/8 of the
+					line height: the bottom space and the space above the row stay the
+					same as the padding.
+				*/}
+				<p className="mt-[calc(var(--rhythm)/8)] flex items-baseline justify-between gap-[calc(var(--rhythm)*5/8)] font-mono text-footer leading-[calc(var(--rhythm)*7/8)] text-muted-foreground">
+					<a
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="focus-visible:text-foreground focus-visible:decoration-foreground hover-fine:text-foreground"
+					>
 						{site}
 					</a>
+					<span className="tabular-nums">{years}</span>
 				</p>
 			</PopoverContent>
 		</Popover>

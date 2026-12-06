@@ -36,8 +36,10 @@ function readLogo(file: string) {
 		.trim()
 }
 
-// the descriptions of the popovers, by the host of each website
-const descriptions: Record<string, string> = notes
+// the text of each popover, by the host of the website: a few sentences, and the
+// years of the work ("2021", "2019–2022" or "2025–now")
+const companyNotes: Record<string, { description?: string; years?: string }> =
+	notes
 
 // a pill that reads like the text around it, and opens a popover about the work
 export function CompanyPill({
@@ -50,15 +52,20 @@ export function CompanyPill({
 	children: React.ReactNode
 }) {
 	const host = new URL(href).hostname
-	const description = descriptions[host]
+	const description = companyNotes[host]?.description
 	if (!description) {
 		throw new Error(`No description for ${host} in data/company-notes.json`)
+	}
+	const years = companyNotes[host]?.years
+	if (!years) {
+		throw new Error(`No years for ${host} in data/company-notes.json`)
 	}
 
 	return (
 		<CompanyPopover
 			href={href}
 			description={description}
+			years={years}
 			logo={
 				<span
 					aria-hidden="true"
