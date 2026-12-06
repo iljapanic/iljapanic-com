@@ -140,16 +140,22 @@ export function CompanyPopover({
 				}}
 				className="menu-content popover-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
 			>
-				<p className="mt-0">{description}</p>
 				{/*
-					The last row, in the type of the footer: the website at the left and
-					the years at the right. The link keeps the solid underline of a link
-					to another page. The dashed line is for the pills, which open on this page.
-					The smaller type sits higher in a full line, so the row has 7/8 of the
-					line height: the bottom space and the space above the row stay the
-					same as the padding.
+					The years, the description and the website, in this order, also for
+					a screen reader. The years and the website have the type of the
+					footer. The link keeps the solid underline of a link to another page.
+					The dashed line is for the pills, which open on this page.
+					The smaller type sits higher in a full line, so its rows have 7/8 of
+					the line height. The description has a smaller top margin than the
+					link, because the figures of the years sit lower in their line. So
+					the space at the top, at the bottom and between the rows is the same
+					as the padding.
 				*/}
-				<p className="mt-[calc(var(--rhythm)/8)] flex items-baseline justify-between gap-[calc(var(--rhythm)*5/8)] font-mono text-footer leading-[calc(var(--rhythm)*7/8)] text-muted-foreground">
+				<p className="mt-0 font-mono text-footer leading-[calc(var(--rhythm)*7/8)] text-muted-foreground tabular-nums">
+					{years}
+				</p>
+				<p className="mt-[calc(var(--rhythm)/16)]">{description}</p>
+				<p className="mt-[calc(var(--rhythm)/8)] font-mono text-footer leading-[calc(var(--rhythm)*7/8)] text-muted-foreground">
 					<a
 						href={href}
 						target="_blank"
@@ -158,7 +164,6 @@ export function CompanyPopover({
 					>
 						{site}
 					</a>
-					<span className="tabular-nums">{years}</span>
 				</p>
 			</PopoverContent>
 		</Popover>
