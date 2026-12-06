@@ -2,6 +2,7 @@ import type { MDXComponents } from 'mdx/types'
 
 import AboutMdx from '@/content/snippets/about.mdx'
 import { CompanyPill, companyLogo } from '@/components/globals/company-pill'
+import { CompanyPopoverOverlay } from '@/components/globals/company-popover'
 import { EmailMenu } from '@/components/globals/email-menu'
 import { mdxComponents } from '@/components/mdx/mdx-components'
 
@@ -40,6 +41,8 @@ export default function Page() {
 			<div className="stagger [--stagger-offset:3]">
 				<AboutMdx components={aboutComponents} />
 			</div>
+			{/* one overlay for all the company popovers, outside the appear animation */}
+			<CompanyPopoverOverlay />
 
 			{/*<section className="mt-20">
 				<h2>Academic writing</h2>

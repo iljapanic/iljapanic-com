@@ -126,6 +126,11 @@
 	transition-duration: 180ms;
 }
 
+/* a switch from one company popover to another has no motion */
+.menu-content[data-switch][data-state] {
+	animation: none;
+}
+
 /* soft blink, like the colon of an old digital clock */
 @keyframes blink {
 	0%,
