@@ -177,43 +177,41 @@
 
 /*
   The footer row writes itself, after the reveal of the page has settled.
-  Each text is a .type element with one span in it. Set on the element:
-  --chars: the number of characters of the text
-  --type-delay: when the first character comes in
-  --type-step: the time of one character (set on the row)
-  --caret-hold, --caret-fade: how long the caret stays after the last
-  character, and how long it fades out
-  The text is monospaced, so each step shows one more character (1ch) and
-  moves the caret by 1ch. The clip keeps the space of the full text from the
-  start, and the screen reader reads the full text. The caret is a thin bar
-  in the colour of the text, and it does not blink.
-  With reduced motion, the row fades in with the stagger, with no typing.
+  A soft edge moves from left to right over each text: a character fades in
+  while the edge goes over it. First the colophon, then the time.
+  - .type-row is the row. --colophon-chars is set on it.
+  - Each text is a .type element with one span in it. --chars is the number
+    of characters of the text.
+  - --type-start: when the colophon starts
+  - --type-step: the time of the edge for one character
+  - --type-edge: the width of the soft edge, in characters
+  - --type-ease: the easing of the edge
+  - --type-pause: the time between the end of the colophon and the start of
+    the time. A negative pause starts the time while the colophon settles.
+  - --type-blur: the blur of the text at the start
+  The mask keeps the space of the full text from the start, and the screen
+  reader reads the full text. With reduced motion, the row fades in with the
+  stagger, with no typing.
+*/
+/*
+  The mask is black for the width of the text, then a soft edge, then
+  transparent for the width of the text. It moves from the right, where only
+  its transparent part covers the text, to the left, where only its black
+  part covers it. The mask is only there while the animation runs.
 */
 @keyframes type-in {
 	from {
-		clip-path: inset(0 100% 0 0);
+		mask-image: var(--type-mask);
+		mask-size: var(--type-mask-size);
+		mask-repeat: no-repeat;
+		mask-position: 100% 0;
+		filter: blur(var(--type-blur));
 	}
 	to {
-		clip-path: inset(0);
-	}
-}
-@keyframes caret-move {
-	to {
-		translate: calc(var(--chars) * 1ch) 0;
-	}
-}
-@keyframes caret-on {
-	from,
-	to {
-		opacity: 1;
-	}
-}
-@keyframes caret-off {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
+		mask-image: var(--type-mask);
+		mask-size: var(--type-mask-size);
+		mask-repeat: no-repeat;
+		mask-position: 0 0;
 	}
 }
 
@@ -222,32 +220,35 @@
 	.stagger > .type {
 		animation: none;
 	}
-	.type {
-		position: relative;
-		--type-duration: calc(var(--chars) * var(--type-step));
+	.type-row {
+		--type-start: 1300ms;
+		--type-step: 30ms;
+		--type-edge: 6;
+		--type-ease: var(--ease-reveal);
+		--type-pause: -300ms;
+		--type-blur: 0px;
+	}
+	.type-row > .type:first-child {
+		--chars: var(--colophon-chars);
+		--type-delay: var(--type-start);
+	}
+	.type-row > .type:last-child {
+		--type-delay: calc(
+			var(--type-start) + (var(--colophon-chars) + var(--type-edge)) *
+				var(--type-step) + var(--type-pause)
+		);
 	}
 	.type > span {
 		display: block;
-		animation: type-in var(--type-duration) steps(var(--chars), jump-end)
-			var(--type-delay) backwards;
-	}
-	.type::after {
-		content: '';
-		position: absolute;
-		top: calc(50% - 0.6em);
-		left: 0;
-		width: 1px;
-		height: 1.2em;
-		background-color: currentColor;
-		opacity: 0;
-		pointer-events: none;
-		animation:
-			caret-move var(--type-duration) steps(var(--chars), jump-end)
-				var(--type-delay) both,
-			caret-on calc(var(--type-duration) + var(--caret-hold)) linear
-				var(--type-delay),
-			caret-off var(--caret-fade) var(--ease-out)
-				calc(var(--type-delay) + var(--type-duration) + var(--caret-hold));
+		--type-mask: linear-gradient(
+			to right,
+			#000 calc(50% - var(--type-edge) * 0.5ch),
+			transparent calc(50% + var(--type-edge) * 0.5ch)
+		);
+		--type-mask-size: calc(200% + var(--type-edge) * 1ch) 100%;
+		animation: type-in
+			calc((var(--chars) + var(--type-edge)) * var(--type-step))
+			var(--type-ease) var(--type-delay) backwards;
 	}
 }
 
