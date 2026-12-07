@@ -13,7 +13,8 @@ const typeStart = 1300
 const typeStep = 22
 // the time types a little slower than the colophon
 const timeTypeStep = 40
-const typePause = 120
+// a moment of thought between the colophon and the time
+const typePause = 500
 const timeStart = typeStart + colophon.length * typeStep + typePause
 
 export function Footer() {
