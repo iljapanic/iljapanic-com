@@ -5,16 +5,17 @@ const colophon = 'With care and gusto, from Prague'
 /*
   The row writes itself after the reveal of the page has settled (the last
   paragraph starts at 420 ms and runs 900 ms): first the colophon, then the
-  time, like one hand that writes the row. The caret of the colophon goes
-  away when the time starts, and the caret of the time fades out after it.
+  time, like one hand that writes the row. The caret of the colophon
+  fades out after its last letter, then comes a pause, and the caret of the
+  time fades out after it in the same way.
   The animation is the .type rule in utilities.css.
 */
 const typeStart = 1300
 const typeStep = 22
 // the time types a little slower than the colophon
-const timeTypeStep = 40
+const timeTypeStep = 50
 // a moment of thought between the colophon and the time
-const typePause = 500
+const typePause = 750
 const timeStart = typeStart + colophon.length * typeStep + typePause
 
 export function Footer() {
@@ -31,8 +32,8 @@ export function Footer() {
 						{
 							'--chars': colophon.length,
 							'--type-delay': `${typeStart}ms`,
-							'--caret-hold': `${typePause}ms`,
-							'--caret-fade': '0ms',
+							'--caret-hold': '300ms',
+							'--caret-fade': '200ms',
 						} as React.CSSProperties
 					}
 				>
