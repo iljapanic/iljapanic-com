@@ -1,14 +1,14 @@
 {
 	"www.avast.com": {
-		"description": "Placeholder text about my work for Avast. Two or three sentences will go here: what the team needed, what I designed and built, and what came of it.",
+		"description": "Worked on SecureLine VPN, then led the privacy design team. Moved the standalone VPN and privacy products onto one design and architecture, in line with Avast One, so each brand became a skin of the same app.",
 		"years": "2021–2023"
 	},
 	"www.gooddata.ai": {
-		"description": "Placeholder text about my work for GoodData. Two or three sentences will go here: what the team needed, what I designed and built, and what came of it.",
+		"description": "Led discovery research and developer experience design for a suite of embedded analytics products. Joined as the first designer in an internal startup, working closely with staff engineers.",
 		"years": "2021"
 	},
 	"phrase.com": {
-		"description": "Placeholder text about my work for Phrase. Two or three sentences will go here: what the team needed, what I designed and built, and what came of it.",
+		"description": "Initiated and led the design system working group, bridging design and frontend teams. Helped hire a new UX team of four, and designed and validated the company's new AI features.",
 		"years": "2020–2021"
 	},
 	"www.understandhq.com": {
@@ -16,11 +16,11 @@
 		"years": "2023"
 	},
 	"www.explorers.org": {
-		"description": "Placeholder text about my work for Explorers Club. Two or three sentences will go here: what the team needed, what I designed and built, and what came of it.",
-		"years": "20XX"
+		"description": "Designed and developed an interactive members map, a member matchmaking system built on a custom taxonomy, and an internal insights panel for the club's development team.",
+		"years": "2025–2026"
 	},
 	"tah-centre.org": {
-		"description": "Placeholder text about my work for TAH. Two or three sentences will go here: what the team needed, what I designed and built, and what came of it.",
-		"years": "2025–now"
+		"description": "Designed and developed an experimental agentic system for transdisciplinary analysis and facilitation, for a centre that brings together technology, art and the humanities.",
+		"years": "2026"
 	}
 }
