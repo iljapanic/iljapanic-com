@@ -10,7 +10,8 @@ const format = new Intl.DateTimeFormat('en-GB', {
 	hourCycle: 'h23',
 })
 
-export function PragueTime() {
+// typeDelay: when the typing of the time starts, in ms after the load
+export function PragueTime({ typeDelay }: { typeDelay: number }) {
 	const [time, setTime] = useState<string>()
 
 	useEffect(() => {
@@ -32,7 +33,14 @@ export function PragueTime() {
 			dateTime={time}
 			aria-label="Current time in Prague"
 			className={`type font-mono text-footer text-muted-foreground ${time ? '' : 'invisible'}`}
-			style={{ '--chars': chars } as React.CSSProperties}
+			style={
+				{
+					'--chars': chars,
+					'--type-delay': `${typeDelay}ms`,
+					'--caret-hold': '300ms',
+					'--caret-fade': '200ms',
+				} as React.CSSProperties
+			}
 		>
 			<span>
 				{shownHour}
