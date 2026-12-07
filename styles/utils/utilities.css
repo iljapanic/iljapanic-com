@@ -175,6 +175,82 @@
 	animation: blink 1s ease-in-out infinite;
 }
 
+/*
+  The footer row writes itself, after the reveal of the page has settled.
+  Each text is a .type element with one span in it. Set on the element:
+  --chars: the number of characters of the text
+  --type-delay: when the first character comes in
+  --type-step: the time of one character (set on the row)
+  --caret-hold, --caret-fade: how long the caret stays after the last
+  character, and how long it fades out
+  The text is monospaced, so each step shows one more character (1ch) and
+  moves the caret by 1ch. The clip keeps the space of the full text from the
+  start, and the screen reader reads the full text. The caret is a thin bar
+  in the colour of the text, and it does not blink.
+  With reduced motion, the row fades in with the stagger, with no typing.
+*/
+@keyframes type-in {
+	from {
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+@keyframes caret-move {
+	to {
+		translate: calc(var(--chars) * 1ch) 0;
+	}
+}
+@keyframes caret-on {
+	from,
+	to {
+		opacity: 1;
+	}
+}
+@keyframes caret-off {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* the typing replaces the stagger of the footer row */
+	.stagger > .type {
+		animation: none;
+	}
+	.type {
+		position: relative;
+		--type-duration: calc(var(--chars) * var(--type-step));
+	}
+	.type > span {
+		display: block;
+		animation: type-in var(--type-duration) steps(var(--chars), jump-end)
+			var(--type-delay) backwards;
+	}
+	.type::after {
+		content: '';
+		position: absolute;
+		top: calc(50% - 0.6em);
+		left: 0;
+		width: 1px;
+		height: 1.2em;
+		background-color: currentColor;
+		opacity: 0;
+		pointer-events: none;
+		animation:
+			caret-move var(--type-duration) steps(var(--chars), jump-end)
+				var(--type-delay) both,
+			caret-on calc(var(--type-duration) + var(--caret-hold)) linear
+				var(--type-delay),
+			caret-off var(--caret-fade) var(--ease-out)
+				calc(var(--type-delay) + var(--type-duration) + var(--caret-hold));
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.stagger > * {
 		animation-name: fade-in;

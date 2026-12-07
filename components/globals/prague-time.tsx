@@ -10,7 +10,8 @@ const format = new Intl.DateTimeFormat('en-GB', {
 	hourCycle: 'h23',
 })
 
-export function PragueTime() {
+// typeDelay: when the typing of the time starts, in ms after the load
+export function PragueTime({ typeDelay }: { typeDelay: number }) {
 	const [time, setTime] = useState<string>()
 
 	useEffect(() => {
@@ -22,16 +23,30 @@ export function PragueTime() {
 
 	const [hours, minutes] = (time ?? '12:00').split(':')
 	const hour = Number(hours)
+	const shownHour = String(hour % 12 || 12)
+	const period = hour < 12 ? 'AM' : 'PM'
+	// "2:49 PM" or "12:49 PM"
+	const chars = `${shownHour}:${minutes} ${period}`.length
 
 	return (
 		<time
 			dateTime={time}
 			aria-label="Current time in Prague"
-			className={`font-mono text-footer text-muted-foreground ${time ? '' : 'invisible'}`}
+			className={`type font-mono text-footer text-muted-foreground ${time ? '' : 'invisible'}`}
+			style={
+				{
+					'--chars': chars,
+					'--type-delay': `${typeDelay}ms`,
+					'--caret-hold': '300ms',
+					'--caret-fade': '200ms',
+				} as React.CSSProperties
+			}
 		>
-			{hour % 12 || 12}
-			<span className="blink">:</span>
-			{minutes} {hour < 12 ? 'AM' : 'PM'}
+			<span>
+				{shownHour}
+				<span className="blink">:</span>
+				{minutes} {period}
+			</span>
 		</time>
 	)
 }
