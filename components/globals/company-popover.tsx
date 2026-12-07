@@ -221,7 +221,7 @@ export function CompanyPopover({
 					The years, the description and the website, in this order, also for
 					a screen reader. The years and the website have the type of the
 					footer. The link keeps the solid underline of a link to another page.
-					The dashed line is for the pills, which open on this page.
+					The row of dots is for the pills, which open on this page.
 					The smaller type sits higher in a full line, so its rows have 7/8 of
 					the line height. The description has a smaller top margin than the
 					link, because the figures of the years sit lower in their line. So
