@@ -180,7 +180,7 @@
   Each text is a .type element with one span in it. Set on the element:
   --chars: the number of characters of the text
   --type-delay: when the first character comes in
-  --type-step: the time of one character (set on the row)
+  --type-step: the time of one character (set on the row, the time sets its own)
   --caret-hold, --caret-fade: how long the caret stays after the last
   character, and how long it fades out
   The text is monospaced, so each step shows one more character (1ch) and
@@ -254,35 +254,6 @@
 				var(--type-delay),
 			caret-off var(--caret-fade) var(--ease-out)
 				calc(var(--type-delay) + var(--type-duration) + var(--caret-hold));
-	}
-}
-
-/*
-  TEMPORARY: the variant ?type=2 (see footer.tsx). Each character fades in
-  behind the caret, over 4 steps. A mask with a soft edge of 4 characters
-  moves in steps with the caret: its transparent end is at the caret. It
-  goes 4 steps further than the caret, so that the last characters finish.
-*/
-@keyframes type-fade {
-	from {
-		mask-image: linear-gradient(
-			to right,
-			#000 calc(50% - 2ch),
-			transparent calc(50% + 2ch)
-		);
-		mask-size: calc(200% + 4ch) 100%;
-		mask-repeat: no-repeat;
-		mask-position: 100% 0;
-	}
-	to {
-		mask-image: linear-gradient(
-			to right,
-			#000 calc(50% - 2ch),
-			transparent calc(50% + 2ch)
-		);
-		mask-size: calc(200% + 4ch) 100%;
-		mask-repeat: no-repeat;
-		mask-position: 0 0;
 	}
 }
 

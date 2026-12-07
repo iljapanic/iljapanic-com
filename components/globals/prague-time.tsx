@@ -11,7 +11,14 @@ const format = new Intl.DateTimeFormat('en-GB', {
 })
 
 // typeDelay: when the typing of the time starts, in ms after the load
-export function PragueTime({ typeDelay }: { typeDelay: number }) {
+// typeStep: the time of one character, in ms
+export function PragueTime({
+	typeDelay,
+	typeStep,
+}: {
+	typeDelay: number
+	typeStep: number
+}) {
 	const [time, setTime] = useState<string>()
 
 	useEffect(() => {
@@ -37,6 +44,7 @@ export function PragueTime({ typeDelay }: { typeDelay: number }) {
 				{
 					'--chars': chars,
 					'--type-delay': `${typeDelay}ms`,
+					'--type-step': `${typeStep}ms`,
 					'--caret-hold': '300ms',
 					'--caret-fade': '200ms',
 				} as React.CSSProperties
