@@ -1,6 +1,6 @@
 {
 	"www.avast.com": {
-		"description": "Worked on SecureLine VPN, then led the privacy design team. Moved the standalone VPN and privacy products onto one design and architecture, in line with Avast One, so each brand became a skin of the same app.",
+		"description": "Led the privacy design team. Consolidated the standalone VPN and privacy products onto a unified design approach on top of a new architecture in line with Avast One.",
 		"years": "2021–2023"
 	},
 	"www.gooddata.ai": {
@@ -12,15 +12,15 @@
 		"years": "2020–2021"
 	},
 	"www.understandhq.com": {
-		"description": "Worked closely with a founder on early concepts and mechanics for Understand, a tool that replaces static charts and dashboards with scroll-driven data stories.",
+		"description": "Worked closely with a founder on early concepts and mechanics for a tool that replaces static charts and dashboards with scroll-driven data stories.",
 		"years": "2023"
 	},
 	"www.explorers.org": {
-		"description": "Designed and developed an interactive members map, a member matchmaking system built on a custom taxonomy, and an internal insights panel for the club's development team.",
+		"description": "Designed and developed an interactive members map, a custom member matchmaking system, and an internal insights panel for the club's development team.",
 		"years": "2025–2026"
 	},
 	"tah-centre.org": {
-		"description": "Designed and developed an experimental agentic system for transdisciplinary analysis and facilitation, for a centre that brings together technology, art and the humanities.",
+		"description": "Designed and developed an experimental agentic system for transdisciplinary analysis for researchers and artists.",
 		"years": "2026"
 	}
 }
