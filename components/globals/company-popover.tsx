@@ -1,6 +1,6 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 
 import {
 	Popover,
@@ -21,6 +21,8 @@ let openHref: string | null = null
 let switching = false
 // a pill is under a pressed pointer: the open popover waits for its click
 let pillPressed = false
+// the open popover follows the mouse: it opened on hover, and no click pinned it
+let hoverOpen = false
 const listeners = new Set<() => void>()
 
 function subscribe(listener: () => void) {
@@ -30,10 +32,59 @@ function subscribe(listener: () => void) {
 	}
 }
 
-function setOpenHref(next: string | null) {
+function setOpenHref(next: string | null, byHover = false) {
+	clearHoverTimers()
 	switching = openHref !== null && next !== null
 	openHref = next
+	hoverOpen = next !== null && byHover
 	listeners.forEach((listener) => listener())
+}
+
+/*
+  With a mouse, a company popover opens on hover. Touch keeps the tap, because
+  only a pointer of the type "mouse" (also a trackpad) starts these timers.
+  - The open waits 180 ms, the duration of the open motion, so that a pointer
+    that only crosses a pill on its way through the text opens nothing.
+  - While a popover is open, a hover on another pill switches at once.
+  - The close waits 300 ms after the pointer leaves the pill and the popover,
+    so that the pointer can go into the popover, or on to the next pill.
+  - A popover that a click or the keyboard opened does not follow the mouse.
+*/
+const hoverOpenDelay = 180
+const hoverCloseDelay = 300
+let openTimer: ReturnType<typeof setTimeout> | undefined
+let closeTimer: ReturnType<typeof setTimeout> | undefined
+
+function clearHoverTimers() {
+	clearTimeout(openTimer)
+	clearTimeout(closeTimer)
+}
+
+function hoverPill(href: string) {
+	clearHoverTimers()
+	if (openHref === href) return
+	if (openHref !== null && !hoverOpen) return
+	if (openHref !== null) setOpenHref(href, true)
+	else openTimer = setTimeout(() => setOpenHref(href, true), hoverOpenDelay)
+}
+
+function hoverPopover(href: string) {
+	if (openHref === href) clearTimeout(closeTimer)
+}
+
+function leavePill() {
+	clearTimeout(openTimer)
+	if (!hoverOpen) return
+	clearTimeout(closeTimer)
+	closeTimer = setTimeout(() => setOpenHref(null), hoverCloseDelay)
+}
+
+// a click on a pill that the hover opened keeps the popover open, until a click outside or Escape
+function pinPill(href: string) {
+	if (openHref !== href || !hoverOpen) return false
+	clearHoverTimers()
+	hoverOpen = false
+	return true
 }
 
 function pressPill() {
@@ -92,6 +143,9 @@ export function CompanyPopover({
 		() => false,
 	)
 
+	// the popover opened on hover: the focus stays where it is, on the open and on the close
+	const openedByHover = useRef(false)
+
 	const onOpenChange = (next: boolean) => {
 		if (next) setOpenHref(href)
 		// a popover that another pill replaced does not close the new one
@@ -107,6 +161,19 @@ export function CompanyPopover({
 			*/}
 			<PopoverTrigger
 				onPointerDownCapture={pressPill}
+				onPointerEnter={(event) => {
+					if (event.pointerType === 'mouse') hoverPill(href)
+				}}
+				onPointerLeave={(event) => {
+					if (event.pointerType === 'mouse') leavePill()
+				}}
+				onClick={(event) => {
+					// stop the toggle of Radix, which closes the popover
+					if (pinPill(href)) {
+						openedByHover.current = false
+						event.preventDefault()
+					}
+				}}
 				data-switch={switching ? '' : undefined}
 				className={`${pillTriggerClass} relative z-0 transition-[z-index] delay-120 duration-0 data-switch:delay-0 data-[state=open]:z-45 data-[state=open]:delay-0`}
 			>
@@ -131,12 +198,22 @@ export function CompanyPopover({
 				align="start"
 				collisionPadding={16}
 				data-switch={switching ? '' : undefined}
+				onPointerEnter={(event) => {
+					if (event.pointerType === 'mouse') hoverPopover(href)
+				}}
+				onPointerLeave={(event) => {
+					if (event.pointerType === 'mouse') leavePill()
+				}}
 				onInteractOutside={(event) => {
 					if (pillPressed) event.preventDefault()
 				}}
+				onOpenAutoFocus={(event) => {
+					openedByHover.current = hoverOpen
+					if (hoverOpen) event.preventDefault()
+				}}
 				onCloseAutoFocus={(event) => {
 					// on a switch, the focus goes to the new popover, not back to this pill
-					if (switching) event.preventDefault()
+					if (switching || openedByHover.current) event.preventDefault()
 				}}
 				className="menu-content popover-content w-max max-w-[min(24rem,calc(100vw-32px))] rounded-[calc(var(--radius)+var(--rhythm)/8)] border bg-popover px-[calc(var(--rhythm)*5/8)] py-[calc(var(--rhythm)*3/8)] text-sm text-foreground shadow-md dark:bg-[hsl(var(--sand-4))]"
 			>
