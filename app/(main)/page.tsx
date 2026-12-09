@@ -1,3 +1,4 @@
+import { Children, isValidElement } from 'react'
 import type { MDXComponents } from 'mdx/types'
 
 import AboutMdx from '@/content/snippets/about.mdx'
@@ -10,9 +11,37 @@ const DefaultLink = mdxComponents.a as React.ComponentType<
 	React.ComponentProps<'a'>
 >
 
+// The browser can break a line between a pill and the punctuation after it,
+// so that a line starts with "," or ".". A link and the punctuation that
+// follows it stay together in one span that does not wrap.
+function keepPunctuation(children: React.ReactNode) {
+	const items = Children.toArray(children)
+	const out: React.ReactNode[] = []
+	for (let i = 0; i < items.length; i++) {
+		const item = items[i]
+		const next = items[i + 1]
+		const punctuation =
+			typeof next === 'string' ? next.match(/^[.,;:!?]+/)?.[0] : undefined
+		if (isValidElement(item) && typeof next === 'string' && punctuation) {
+			out.push(
+				<span key={i} className="whitespace-nowrap">
+					{item}
+					{punctuation}
+				</span>,
+			)
+			out.push(next.slice(punctuation.length))
+			i++
+		} else {
+			out.push(item)
+		}
+	}
+	return out
+}
+
 // a mailto: link in the about text opens the email menu,
 // and a link to a company website becomes a pill with its logo
 const aboutComponents: MDXComponents = {
+	p: ({ children, ...props }) => <p {...props}>{keepPunctuation(children)}</p>,
 	a: ({ href, children, ...props }) => {
 		if (href?.startsWith('mailto:')) {
 			return (
