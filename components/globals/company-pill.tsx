@@ -22,6 +22,7 @@ const logos: Record<string, Logo> = {
 		file: 'tah.svg',
 		className: 'text-[#0000FF] dark:text-inherit',
 	},
+	'resolve.global': { file: 'resolve.svg' },
 }
 
 export function companyLogo(href: string | undefined) {
